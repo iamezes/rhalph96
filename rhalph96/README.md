@@ -11,9 +11,10 @@ HTML/CSS/JS pur, aucune installation : il suffit d'héberger ce dossier.
 - **Pensées** : mets le PDF dans `pensees/` et ajoute une ligne `{ titre, date: "AAAA-MM-JJ", theme, resume, fichier }`.
 
 ## Photos
-- `assets/img/rhalph.jpg` : photo principale (portrait, ~1200×1500), sert aussi d'image de partage.
+- `assets/img/rhalph.jpg` : photo principale (portrait). Actuellement : sa photo de profil YouTube.
 - `assets/img/rhalph-2.jpg` : photo de la page Infos.
 - `assets/covers/*.jpg` : pochettes (facultatif, champ `cover` de chaque son).
+- `assets/videos/` : images des clips. Les photos viennent de YouTube, Apple Music et Deezer ; ajoute ses photos Instagram dans `galerie` (config.js).
 Sans photo, le site affiche une pochette dessinée.
 
 ## Mettre en ligne (gratuit)

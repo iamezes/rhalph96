@@ -87,7 +87,7 @@ const firstListen = L.spotify || L.appleMusic || L.youtube;
 $("#listenTop").href = firstListen;
 const latest = D.sons[0];
 $("#ctaListen").href = latest.lien;
-$("#ctaListen").lastChild.textContent = `Écouter ${latest.titre}`;
+if (D.artiste.banniere) $(".hero").style.setProperty("--banner", `url("${new URL(D.artiste.banniere, location.href).href}")`);
 $("#heroPlats").innerHTML = live.filter(([k]) => k !== "instagram").map(([k, n]) =>
   `<li><a href="${esc(L[k])}" target="_blank" rel="noopener">${ico(k)}${n}</a></li>`).join("");
 
@@ -108,7 +108,7 @@ const nFeats = D.sons.length - nSingles;
 const STATS = [
   [nSingles, "singles sortis"],
   [nFeats, nFeats > 1 ? "featurings" : "featuring"],
-  [D.videos.length, "clips"],
+  [D.videos.length, "clips & visuels"],
   [242, "Pointe-Noire, Congo"],
 ];
 $("#stats").innerHTML = STATS.map(([n, t]) => `<li><b data-n="${n}">${n}</b><span>${esc(t)}</span></li>`).join("");
@@ -124,7 +124,7 @@ $("#latest").innerHTML = `${art(latest, 0)}<div>
 $("#ytMore").href = L.youtube;
 $("#clips").innerHTML = D.videos.map((v, i) => {
   const inner = `<div class="thumb"><div class="poster">RHALPH<br>96</div>
-      ${v.id ? `<img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}
+      ${v.thumb || v.id ? `<img src="${esc(v.thumb || `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
       <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
     <h3>${esc(v.titre)}</h3><p>${esc(v.artistes)}</p>`;
   return v.id
@@ -139,6 +139,31 @@ $("#clips").addEventListener("click", e => {
     title="${esc(v.titre)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   $("#playerLink").href = `https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}`;
   openModal("#player", b);
+});
+
+/* ---------- galerie + visionneuse ---------- */
+const G = D.galerie || [];
+$("#igMore").href = L.instagram || L.youtube;
+$("#gal").innerHTML = G.map((g, i) => `<button class="gi" type="button" data-g="${i}" aria-label="Agrandir : ${esc(g.legende)}">
+  <img src="${esc(g.src)}" alt="${esc(g.legende)}" loading="lazy" onerror="this.parentNode.remove()"><span>${esc(g.legende)}</span></button>`).join("");
+let gi = 0;
+function showG(i) {
+  gi = (i + G.length) % G.length;
+  $("#lbImg").src = G[gi].src; $("#lbImg").alt = G[gi].legende;
+  $("#lbCap").textContent = `${G[gi].legende} · ${gi + 1}/${G.length}`;
+}
+$("#gal").addEventListener("click", e => {
+  const b = e.target.closest("[data-g]");
+  if (!b) return;
+  showG(+b.dataset.g); openModal("#lightbox", b);
+});
+$("#lbPrev").addEventListener("click", () => showG(gi - 1));
+$("#lbNext").addEventListener("click", () => showG(gi + 1));
+$("#lbImg").addEventListener("click", () => showG(gi + 1));
+addEventListener("keydown", e => {
+  if ($("#lightbox").hidden) return;
+  if (e.key === "ArrowLeft") showG(gi - 1);
+  if (e.key === "ArrowRight") showG(gi + 1);
 });
 
 /* ---------- INFOS ---------- */
@@ -323,7 +348,7 @@ addEventListener("keydown", e => {
 });
 
 /* ---------- apparition + compteurs ---------- */
-$$(".band>*, .clip, .track, .note-card, .social").forEach(el => el.classList.add("rv"));
+$$(".band>*, .clip, .track, .note-card, .social, .gi").forEach(el => el.classList.add("rv"));
 const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   e.target.classList.add("in");
