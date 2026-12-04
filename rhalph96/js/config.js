@@ -90,6 +90,7 @@ window.R96 = {
 
   // Galerie photo de l'accueil (ajoute tes photos Instagram dans assets/img/ et une ligne ici).
   galerie: [
+    { src: "assets/img/rhalph-2.jpg", legende: "Rhalph 96" },
     { src: "assets/img/rhalph-carre.jpg", legende: "Rhalph 96" },
     { src: "assets/videos/a85gUSwXCX8.jpg", legende: "Clip Fvck Off" },
     { src: "assets/covers/transition.jpg", legende: "Transition" },
